@@ -1,0 +1,2518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le tiré las llaves de mi LinkedIn a Claude · Neety</title>
+<meta name="description" content="La guía práctica + el chat que monta tu post. Hooks, estructuras, timing y el checklist de 24 checks. Pásale tu idea y te devuelve un post listo para pegar.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://llaves.neety.com/">
+<meta property="og:title" content="Le tiré las llaves de mi LinkedIn a Claude">
+<meta property="og:description" content="La guía completa + un chat que monta tu post de LinkedIn aplicando los 24 checks. Hooks, estructuras, timing y plantillas.">
+<meta property="og:image" content="https://llaves.neety.com/og-llaves.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Neety">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Le tiré las llaves de mi LinkedIn a Claude">
+<meta name="twitter:description" content="Guía + chat para montar posts B2B que pasan el filtro.">
+<meta name="twitter:image" content="https://llaves.neety.com/og-llaves.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Markdown renderer for the bot output -->
+<script src="https://cdn.jsdelivr.net/npm/marked@13.0.0/marked.min.js"></script>
+<style>
+  :root {
+    --bg: #0A1524; --bg-2: #0F1D30; --surface: #13243B; --surface-2: #17293F;
+    --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.16);
+    --text: #EEF1F6; --text-dim: #A6B0C1; --text-muted: #6D7A8E;
+    --coral: #E89456; --coral-soft: #F0A978; --coral-dim: rgba(232,148,86,0.12); --coral-line: rgba(232,148,86,0.28);
+    --good: #6FCF97; --bad: #E87171;
+    --shadow-coral-glow: 0 8px 32px rgba(232,148,86,0.35);
+    --ease-emphatic: cubic-bezier(0.16, 1, 0.3, 1);
+    --radius: 14px; --radius-lg: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 80% -10%, rgba(232,148,86,0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 10% 100%, rgba(232,148,86,0.10), transparent 60%);
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0;
+    background: var(--coral); z-index: 100;
+    transition: width 0.1s linear; box-shadow: 0 0 8px var(--coral);
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10,21,36,0.78);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow 0.3s var(--ease-emphatic);
+  }
+  .topbar.scrolled { box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(0,0,0,0.20); }
+  .topbar-inner {
+    max-width: 820px; margin: 0 auto; padding: 14px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--coral); font-weight: 600; font-size: 18px; letter-spacing: -0.02em;
+    text-decoration: none; user-select: none;
+  }
+  .brand-mark {
+    width: 22px; height: 22px; background: var(--coral);
+    clip-path: polygon(0 0, 70% 0, 70% 30%, 100% 30%, 100% 100%, 30% 100%, 30% 70%, 0 70%);
+  }
+  .topbar-cta {
+    padding: 8px 16px; border-radius: 100px; background: var(--coral);
+    color: var(--bg); font-size: 13px; font-weight: 600; text-decoration: none;
+    letter-spacing: -0.01em; white-space: nowrap;
+    transition: all 0.25s var(--ease-emphatic);
+  }
+  .topbar-cta:hover {
+    background: var(--coral-soft); transform: translateY(-1px);
+    box-shadow: var(--shadow-coral-glow);
+  }
+
+  .container {
+    max-width: 820px; margin: 0 auto; padding: 0 24px;
+    position: relative; z-index: 1;
+  }
+
+  /* HERO */
+  .hero { padding: 56px 0 64px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--coral);
+    text-transform: uppercase; letter-spacing: 0.16em; margin-bottom: 28px;
+    padding: 6px 12px; border: 1px solid var(--coral-line);
+    border-radius: 100px; background: var(--coral-dim);
+  }
+  .eyebrow::before {
+    content: ''; width: 6px; height: 6px; background: var(--coral);
+    border-radius: 50%; box-shadow: 0 0 10px var(--coral);
+  }
+  h1 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: clamp(34px, 5.4vw, 54px);
+    line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 28px;
+  }
+  h1 em { font-style: italic; color: var(--coral); font-weight: 300; }
+  .lede {
+    font-size: 18px; color: var(--text-dim); max-width: 660px;
+    line-height: 1.6; margin-bottom: 18px;
+  }
+  .lede:last-of-type { margin-bottom: 40px; }
+  .lede strong { color: var(--text); font-weight: 500; }
+  .lede em { font-style: italic; color: var(--coral-soft); font-weight: 400; }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 40px;
+  }
+  .stat { background: var(--bg-2); padding: 24px 20px; }
+  .stat-value {
+    font-family: 'Fraunces', serif; font-size: 30px; font-weight: 500;
+    color: var(--coral); letter-spacing: -0.02em; margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+
+  .toc {
+    display: flex; gap: 8px; flex-wrap: wrap; padding-top: 8px; margin-bottom: 8px;
+  }
+  .toc a {
+    display: inline-flex; align-items: center; padding: 8px 14px;
+    background: transparent; border: 1px solid var(--line-strong);
+    border-radius: 100px; color: var(--text-dim);
+    font-size: 12.5px; font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em; text-decoration: none; white-space: nowrap;
+    transition: all 0.2s var(--ease-emphatic);
+  }
+  .toc a:hover { color: var(--text); border-color: var(--coral-line); }
+  .toc a.active {
+    color: var(--coral); background: var(--coral-dim); border-color: var(--coral-line);
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 80px; scroll-margin-top: 80px; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 16px;
+    margin-bottom: 32px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-number {
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--coral); letter-spacing: 0.1em; white-space: nowrap;
+  }
+  h2 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: 32px; letter-spacing: -0.02em; line-height: 1.15; flex: 1;
+  }
+  h2 em { font-style: italic; color: var(--coral); font-weight: 300; }
+  h3 {
+    font-family: 'Fraunces', serif; font-weight: 500;
+    font-size: 22px; letter-spacing: -0.015em; margin-bottom: 12px;
+  }
+  p { color: var(--text-dim); margin-bottom: 16px; }
+  p:last-child { margin-bottom: 0; }
+  p strong { color: var(--text); font-weight: 500; }
+  p em { font-style: italic; color: var(--coral-soft); }
+  .section-intro { margin-bottom: 28px; font-size: 16px; line-height: 1.65; }
+
+  /* CALLOUT */
+  .callout {
+    position: relative; margin: 0 0 36px; padding: 36px 40px 32px;
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(232,148,86,0.18), transparent 55%),
+      linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 100%);
+    border: 1px solid var(--coral-line); overflow: hidden;
+  }
+  .callout::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: linear-gradient(180deg, var(--coral), transparent);
+  }
+  .callout .kicker {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--coral); text-transform: uppercase; letter-spacing: 0.18em;
+    margin-bottom: 14px; display: inline-flex; align-items: center; gap: 10px;
+  }
+  .callout .kicker::before {
+    content: ''; width: 24px; height: 1px; background: var(--coral);
+  }
+  .callout .quote {
+    font-family: 'Fraunces', serif; font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.25; font-weight: 400; letter-spacing: -0.02em;
+    color: var(--text); margin-bottom: 16px;
+  }
+  .callout .quote em { color: var(--coral); font-style: italic; font-weight: 300; }
+  .callout p { font-size: 15px; line-height: 1.65; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  /* COMPARE WIN/LOSE */
+  .comparison {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .compare-card {
+    padding: 24px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--bg-2);
+  }
+  .compare-card.bad { border-color: rgba(232,113,113,0.22); }
+  .compare-card.good { border-color: var(--coral-line); }
+  .compare-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    padding: 4px 10px; border-radius: 100px; margin-bottom: 14px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .compare-card.bad .compare-tag { color: var(--bad); background: rgba(232,113,113,0.10); }
+  .compare-card.good .compare-tag { color: var(--coral); background: var(--coral-dim); }
+  .compare-card h4 {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500;
+    margin-bottom: 8px; color: var(--text);
+  }
+  .compare-card p {
+    font-size: 14px; color: var(--text-dim); margin: 0; line-height: 1.55;
+  }
+
+  /* PILLAR CARDS (3 col) */
+  .pillars-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .pillar-card {
+    padding: 28px 26px 24px; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    display: flex; flex-direction: column;
+    transition: border-color 0.25s var(--ease-emphatic), transform 0.25s var(--ease-emphatic);
+  }
+  .pillar-card:hover {
+    border-color: var(--coral-line); transform: translateY(-2px);
+  }
+  .pillar-icon {
+    font-size: 28px; margin-bottom: 14px;
+  }
+  .pillar-card h3 {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;
+    color: var(--text); margin-bottom: 8px; letter-spacing: -0.015em;
+  }
+  .pillar-card .pillar-desc {
+    font-size: 14px; color: var(--text-dim); line-height: 1.55;
+    margin-bottom: 16px;
+  }
+  .pillar-bullets {
+    list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;
+  }
+  .pillar-bullets li {
+    position: relative; padding-left: 18px;
+    font-size: 13px; color: var(--text-dim); line-height: 1.5;
+  }
+  .pillar-bullets li::before {
+    content: '·'; position: absolute; left: 4px; top: -2px;
+    color: var(--coral); font-weight: 700; font-size: 18px;
+  }
+  .pillar-bullets li strong { color: var(--text); font-weight: 500; }
+
+  /* HOOK CARDS (9 archetypes) */
+  .hooks-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .hook-card {
+    padding: 22px 24px 20px; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    transition: border-color 0.25s var(--ease-emphatic), transform 0.25s var(--ease-emphatic);
+  }
+  .hook-card:hover { border-color: var(--coral-line); transform: translateY(-1px); }
+  .hook-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--coral); letter-spacing: 0.12em;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 10px;
+  }
+  .hook-num::after {
+    content: ''; flex: 1; height: 1px; background: var(--line);
+  }
+  .hook-card h4 {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500;
+    color: var(--text); margin-bottom: 8px; letter-spacing: -0.01em; line-height: 1.25;
+  }
+  .hook-card p {
+    font-size: 13.5px; line-height: 1.55; margin-bottom: 10px;
+  }
+  .hook-quote {
+    display: block; font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 13.5px; color: var(--coral-soft); line-height: 1.45;
+    padding: 8px 12px; border-left: 2px solid var(--coral-line);
+    margin-bottom: 6px; background: var(--coral-dim);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* STRUCTURE CARDS with code mock */
+  .structure-card {
+    padding: 26px 28px 22px; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    margin-bottom: 14px;
+    transition: border-color 0.25s var(--ease-emphatic);
+  }
+  .structure-card:hover { border-color: var(--coral-line); }
+  .structure-letter {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 300;
+    font-size: 32px; color: var(--coral); line-height: 1;
+    display: inline-block; margin-right: 12px; vertical-align: middle;
+  }
+  .structure-card h4 {
+    display: inline; font-family: 'Fraunces', serif; font-size: 19px;
+    font-weight: 500; color: var(--text); letter-spacing: -0.01em;
+  }
+  .structure-when {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em;
+    margin: 8px 0 14px; display: block;
+  }
+  .structure-when strong { color: var(--coral); font-weight: 500; }
+  .code-mock {
+    padding: 14px 16px; background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    color: var(--text-dim); line-height: 1.7; white-space: pre-wrap;
+  }
+  .code-mock .code-h { color: var(--coral); font-weight: 500; }
+
+  /* DATA ROWS (5 levers) */
+  .data-grid { display: grid; gap: 14px; }
+  .data-row {
+    display: grid; grid-template-columns: minmax(80px, auto) 1fr;
+    gap: 28px; align-items: baseline; padding: 22px 26px;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.25s var(--ease-emphatic), transform 0.25s var(--ease-emphatic);
+  }
+  .data-row:hover { border-color: var(--coral-line); transform: translateY(-1px); }
+  .data-row .stat-num {
+    font-family: 'Fraunces', serif; font-size: 30px; font-weight: 400;
+    color: var(--coral); line-height: 1.05; letter-spacing: -0.02em;
+    font-style: italic; white-space: nowrap;
+  }
+  .data-row h4 {
+    font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500;
+    color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; line-height: 1.35;
+  }
+  .data-row p { font-size: 14.5px; margin: 0; line-height: 1.6; }
+  .data-row p em { color: var(--coral-soft); font-style: italic; }
+
+  /* RULE OF ONE — 3 options + warning */
+  .uno-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    margin-bottom: 24px;
+  }
+  .uno-card {
+    padding: 22px 22px 20px; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    transition: border-color 0.25s var(--ease-emphatic);
+    display: flex; flex-direction: column;
+  }
+  .uno-card:hover { border-color: var(--coral-line); }
+  .uno-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: var(--coral); letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .uno-card h4 {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500;
+    color: var(--text); margin-bottom: 10px; line-height: 1.25;
+  }
+  .uno-card p { font-size: 13.5px; margin: 0; line-height: 1.55; }
+  .uno-card .uno-quote {
+    display: block; font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 13px; color: var(--coral-soft); margin-top: 10px;
+    padding: 8px 11px; background: var(--coral-dim);
+    border-radius: 6px; line-height: 1.4;
+  }
+
+  .warn-card {
+    padding: 22px 26px; background: rgba(232,113,113,0.06);
+    border: 1px solid rgba(232,113,113,0.22); border-radius: var(--radius);
+  }
+  .warn-card h4 {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--bad); text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 12px;
+  }
+  .warn-card ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .warn-card li {
+    position: relative; padding-left: 22px;
+    font-size: 14px; color: var(--text-dim); line-height: 1.5;
+  }
+  .warn-card li::before {
+    content: '✕'; position: absolute; left: 4px; top: 0;
+    color: var(--bad); font-weight: 700; font-size: 11px;
+  }
+
+  /* TABLE — formato + 9 ángulos */
+  .rules-wrap {
+    border: 1px solid var(--line); border-radius: var(--radius-lg);
+    overflow: hidden; background: var(--bg-2);
+  }
+  .rules-table {
+    width: 100%; border-collapse: collapse; font-size: 14px;
+  }
+  .rules-table thead th {
+    background: var(--surface);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em;
+    padding: 14px 16px; text-align: left;
+    border-bottom: 1px solid var(--line); font-weight: 500;
+  }
+  .rules-table tbody td {
+    padding: 14px 16px; border-top: 1px solid var(--line);
+    color: var(--text-dim); vertical-align: top; line-height: 1.55;
+  }
+  .rules-table tbody td.rule-name {
+    color: var(--text); font-family: 'Fraunces', serif;
+    font-size: 14.5px; font-weight: 500;
+    border-right: 1px solid var(--line-strong);
+    background: var(--bg-2); white-space: nowrap;
+  }
+  .rules-table tbody td.rule-name code {
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    color: var(--coral-soft); background: rgba(232,148,86,0.08);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .rules-table tbody tr:nth-child(even) td { background: rgba(255,255,255,0.012); }
+
+  /* MOBILE: convert tables to cards */
+  .rules-mobile { display: none; }
+
+  /* TIMING SECTION */
+  .timing-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .timing-card {
+    padding: 24px 26px; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .timing-card h4 {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--coral); text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 12px;
+  }
+  .timing-card ol, .timing-card ul {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .timing-card li {
+    position: relative; padding-left: 22px;
+    font-size: 14px; color: var(--text-dim); line-height: 1.5;
+  }
+  .timing-card li::before {
+    content: '·'; position: absolute; left: 6px; top: -2px;
+    color: var(--coral); font-weight: 700; font-size: 18px;
+  }
+  .timing-card li strong { color: var(--text); font-weight: 500; }
+  .timing-card li em { color: var(--coral-soft); font-style: italic; }
+
+  /* CHECKLIST 24 */
+  .check-group {
+    margin-bottom: 22px; padding: 22px 24px;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .check-group-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: 10px; margin-bottom: 14px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .check-group-head h4 {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500;
+    color: var(--text); margin: 0;
+  }
+  .check-group-head .weight {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: var(--coral); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .check-list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .check-list li {
+    position: relative; padding-left: 26px;
+    font-size: 13.5px; color: var(--text-dim); line-height: 1.5;
+  }
+  .check-list li::before {
+    content: '✓'; position: absolute; left: 4px; top: 1px;
+    color: var(--coral); font-weight: 700; font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* PLANTILLAS — code blocks */
+  .plantilla-block {
+    margin-bottom: 24px; padding: 24px 26px;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .plantilla-block h4 {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .plantilla-block .plantilla-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--coral); text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 14px; display: block;
+  }
+  .plantilla-mock {
+    padding: 12px 14px; background: var(--bg);
+    border: 1px solid var(--line-strong); border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    color: var(--text-dim); line-height: 1.65; white-space: pre-wrap;
+    margin-bottom: 10px;
+  }
+  .plantilla-example {
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 13.5px; color: var(--coral-soft); line-height: 1.45;
+    padding: 8px 12px; border-left: 2px solid var(--coral-line);
+    background: var(--coral-dim); border-radius: 0 6px 6px 0;
+  }
+
+  /* INLINE CTA */
+  .inline-cta {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; margin: 56px 0; padding: 24px 28px;
+    background: var(--bg-2); border: 1px solid var(--line);
+    border-left: 3px solid var(--coral); border-radius: var(--radius);
+  }
+  .inline-cta p {
+    font-size: 15px; color: var(--text-dim); margin: 0; line-height: 1.5; flex: 1;
+  }
+  .inline-cta p strong { color: var(--text); font-weight: 500; }
+  .inline-cta a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; background: var(--coral); color: var(--bg);
+    text-decoration: none; border-radius: 100px; font-weight: 600;
+    font-size: 13.5px; letter-spacing: -0.01em; white-space: nowrap; flex-shrink: 0;
+    transition: all 0.25s var(--ease-emphatic);
+  }
+  .inline-cta a:hover {
+    background: var(--coral-soft); transform: translateY(-1px);
+    box-shadow: var(--shadow-coral-glow);
+  }
+
+  /* SEQUENCE — sistema en 1 página */
+  .sequence { position: relative; padding-left: 40px; }
+  .sequence::before {
+    content: ''; position: absolute; left: 15px; top: 16px; bottom: 16px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--coral), var(--coral-line) 50%, transparent);
+  }
+  .seq-item {
+    position: relative; margin-bottom: 22px; padding: 20px 24px;
+    background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .seq-item::before {
+    content: ''; position: absolute; left: -32px; top: 26px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--coral);
+  }
+  .seq-item .step {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--coral); letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 6px; display: block;
+  }
+  .seq-item h4 {
+    font-family: 'Fraunces', serif; font-size: 17px; font-weight: 500;
+    color: var(--text); margin-bottom: 6px;
+  }
+  .seq-item p { font-size: 14px; margin: 0; line-height: 1.55; }
+  .seq-item ul {
+    list-style: none; padding: 0; margin: 8px 0 0;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .seq-item ul li {
+    font-size: 13px; color: var(--text-dim);
+    padding-left: 14px; position: relative; line-height: 1.5;
+  }
+  .seq-item ul li::before {
+    content: '–'; position: absolute; left: 0; color: var(--coral);
+  }
+
+  /* AUTHOR (Iker) */
+  .author-card {
+    display: grid; grid-template-columns: 96px 1fr; gap: 24px;
+    align-items: center; padding: 28px 32px;
+    background:
+      radial-gradient(ellipse at top right, rgba(232,148,86,0.10), transparent 70%),
+      var(--bg-2);
+    border: 1px solid var(--coral-line); border-radius: var(--radius-lg);
+  }
+  .author-photo {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--coral-dim); border: 2px solid var(--coral-line);
+    overflow: hidden; flex-shrink: 0; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Fraunces', serif; font-style: italic;
+    font-size: 38px; color: var(--coral);
+  }
+  .author-photo img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover; display: block;
+  }
+  .author-text h3 {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;
+    color: var(--text); margin-bottom: 4px; letter-spacing: -0.015em;
+  }
+  .author-text .role {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 12px; display: block;
+  }
+  .author-text p {
+    font-size: 14.5px; color: var(--text-dim); line-height: 1.55; margin-bottom: 16px;
+  }
+  .author-text p strong { color: var(--text); font-weight: 500; }
+  .author-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; background: var(--coral); color: var(--bg);
+    text-decoration: none; border-radius: 100px; font-weight: 600;
+    font-size: 13.5px; letter-spacing: -0.01em;
+    transition: all 0.25s var(--ease-emphatic);
+  }
+  .author-cta:hover {
+    background: var(--coral-soft); transform: translateY(-1px);
+    box-shadow: var(--shadow-coral-glow);
+  }
+  .author-cta svg { width: 14px; height: 14px; fill: currentColor; }
+
+  /* CTA FINAL */
+  .cta-final {
+    margin: 80px 0 40px; padding: 48px 40px;
+    background:
+      radial-gradient(ellipse at top right, rgba(232,148,86,0.15), transparent 70%),
+      var(--bg-2);
+    border: 1px solid var(--coral-line); border-radius: var(--radius-lg);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-final::before {
+    content: ''; position: absolute; top: -50%; right: -20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,148,86,0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .cta-final h2 { font-size: 32px; margin-bottom: 14px; }
+  .cta-final h2 em { color: var(--coral); font-style: italic; font-weight: 300; }
+  .cta-final p { max-width: 540px; margin: 0 auto 28px; font-size: 16px; }
+  .cta-button {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; background: var(--coral); color: var(--bg);
+    text-decoration: none; border-radius: 100px; font-weight: 600;
+    font-size: 15px; letter-spacing: -0.01em;
+    transition: all 0.25s var(--ease-emphatic);
+  }
+  .cta-button:hover {
+    background: var(--coral-soft); transform: translateY(-1px);
+    box-shadow: var(--shadow-coral-glow);
+  }
+  .cta-button svg { transition: transform 0.2s; }
+  .cta-button:hover svg { transform: translateX(4px); }
+
+  footer {
+    padding: 40px 0 60px; border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--text-muted); font-size: 13px; flex-wrap: wrap; gap: 16px;
+  }
+  footer a { color: var(--coral); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 720px) {
+    .topbar-inner { padding: 12px 16px; }
+    .brand { font-size: 16px; }
+    .brand-mark { width: 20px; height: 20px; }
+    .topbar-cta { padding: 7px 14px; font-size: 12.5px; }
+    .hero { padding: 36px 0 48px; }
+    .stats { grid-template-columns: 1fr; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 24px; }
+    .pillars-grid, .hooks-grid, .uno-grid, .timing-grid, .comparison {
+      grid-template-columns: 1fr;
+    }
+    .data-row { grid-template-columns: 1fr; gap: 12px; }
+    .data-row .stat-num { font-size: 26px; }
+    .callout { padding: 28px 22px 26px; }
+    .author-card {
+      grid-template-columns: 1fr; text-align: center; padding: 28px 24px;
+    }
+    .author-photo { margin: 0 auto; }
+    .cta-final { padding: 36px 24px; }
+    .cta-final h2 { font-size: 24px; }
+    .section-head {
+      flex-direction: column; gap: 6px; align-items: flex-start;
+    }
+    .inline-cta {
+      flex-direction: column; align-items: stretch;
+      text-align: left; gap: 16px; padding: 22px 22px;
+    }
+    .inline-cta a { justify-content: center; }
+    .toc {
+      flex-wrap: nowrap; overflow-x: auto;
+      scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px; margin-left: -24px; margin-right: -24px;
+      padding-left: 24px; padding-right: 24px; scrollbar-width: none;
+    }
+    .toc::-webkit-scrollbar { display: none; }
+    .toc a { scroll-snap-align: start; flex-shrink: 0; }
+
+    /* Tables → cards on mobile */
+    .rules-table { display: none; }
+    .rules-mobile {
+      display: grid; gap: 12px; padding: 0;
+    }
+    .rules-mobile .rm-card {
+      padding: 16px 18px; background: var(--bg-2);
+      border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .rules-mobile .rm-name {
+      font-family: 'Fraunces', serif; font-size: 15px; font-weight: 500;
+      color: var(--text); margin-bottom: 6px; padding-bottom: 8px;
+      border-bottom: 1px dashed var(--line);
+    }
+    .rules-mobile .rm-name code {
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+      color: var(--coral-soft); background: rgba(232,148,86,0.08);
+      padding: 1px 5px; border-radius: 3px;
+    }
+    .rules-mobile .rm-text {
+      font-size: 13px; color: var(--text-dim); line-height: 1.55;
+    }
+    .rules-mobile .rm-text strong { color: var(--text); font-weight: 500; }
+    .rules-wrap { background: transparent; border: none; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero > * { animation: fadeUp 0.6s ease forwards; opacity: 0; }
+  .hero > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero > *:nth-child(2) { animation-delay: 0.15s; }
+  .hero > *:nth-child(3) { animation-delay: 0.22s; }
+  .hero > *:nth-child(4) { animation-delay: 0.30s; }
+  .hero > *:nth-child(5) { animation-delay: 0.38s; }
+  .hero > *:nth-child(6) { animation-delay: 0.46s; }
+
+  ::selection { background: var(--coral); color: var(--bg); }
+
+  /* ============================================================
+     CHAT SECTION · embedded post creator (gated by HubSpot form)
+     ============================================================ */
+  .chat-card {
+    background: var(--bg-2);
+    border: 1px solid var(--coral-line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  /* LOCKED STATE · HubSpot gate */
+  .chat-locked { padding: 40px 36px 32px; }
+  .chat-lock-head { text-align: center; margin-bottom: 22px; }
+  .chat-lock-head .lock-icon {
+    display: inline-flex; width: 44px; height: 44px;
+    align-items: center; justify-content: center;
+    background: var(--coral-dim); border: 1px solid var(--coral-line);
+    border-radius: 50%; color: var(--coral); font-size: 18px;
+    margin-bottom: 14px;
+  }
+  .chat-lock-head h3 {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 500;
+    color: var(--text); margin-bottom: 8px; letter-spacing: -0.015em;
+  }
+  .chat-lock-head h3 em {
+    font-style: italic; color: var(--coral); font-weight: 400;
+  }
+  .chat-lock-head p {
+    font-size: 14px; color: var(--text-muted); max-width: 460px;
+    margin: 0 auto; line-height: 1.55;
+  }
+
+  /* Form wrapper inside locked state */
+  .chat-form-wrap {
+    max-width: 460px; margin: 0 auto;
+    padding-top: 6px;
+  }
+
+  /* HubSpot form overrides scoped to .chat-form-wrap */
+  .chat-form-wrap .hs-form-container { width: 100%; }
+  .chat-form-wrap .hs-richtext:first-child,
+  .chat-form-wrap .hs-form > .hs-richtext:first-of-type,
+  .chat-form-wrap .hs-form > div:first-child > .hs-richtext { display: none !important; }
+  .chat-form-wrap .hs-form, .chat-form-wrap .hs-form fieldset {
+    max-width: 100% !important; width: 100% !important;
+  }
+  .chat-form-wrap .hs-form fieldset { margin: 0 !important; padding: 0 !important; }
+  .chat-form-wrap .hs-form-field { margin-bottom: 14px !important; }
+  .chat-form-wrap label:not(.hs-form-booleancheckbox-display),
+  .chat-form-wrap .hs-form-field > label {
+    font-family: 'Geist', sans-serif !important; font-size: 12.5px !important;
+    color: var(--text-dim) !important; font-weight: 500 !important;
+    margin-bottom: 6px !important; display: block !important;
+  }
+  .chat-form-wrap input[type="email"],
+  .chat-form-wrap input[type="text"],
+  .chat-form-wrap input[type="tel"],
+  .chat-form-wrap textarea,
+  .chat-form-wrap select,
+  .chat-form-wrap .hs-input {
+    width: 100% !important; padding: 13px 16px !important;
+    background: var(--bg) !important; border: 1px solid var(--line-strong) !important;
+    border-radius: 10px !important; color: var(--text) !important;
+    font-family: 'Geist', sans-serif !important; font-size: 14.5px !important;
+    outline: none !important; -webkit-appearance: none !important;
+    transition: border-color 0.25s var(--ease-emphatic),
+                box-shadow 0.25s var(--ease-emphatic) !important;
+  }
+  .chat-form-wrap input:focus, .chat-form-wrap .hs-input:focus {
+    border-color: var(--coral) !important;
+    box-shadow: 0 0 0 3px var(--coral-dim) !important;
+  }
+  .chat-form-wrap input::placeholder { color: var(--text-muted) !important; }
+  .chat-form-wrap input[type="submit"],
+  .chat-form-wrap button[type="submit"],
+  .chat-form-wrap .hs-button {
+    width: 100% !important; padding: 14px 22px !important;
+    background: var(--coral) !important; color: var(--bg) !important;
+    border: none !important; border-radius: 100px !important;
+    font-family: 'Geist', sans-serif !important; font-size: 15px !important;
+    font-weight: 600 !important; cursor: pointer !important;
+    letter-spacing: -0.01em !important; margin-top: 4px !important;
+    box-shadow: 0 4px 18px rgba(232, 148, 86, 0.20) !important;
+    transition: all 0.25s var(--ease-emphatic) !important;
+  }
+  .chat-form-wrap input[type="submit"]:hover,
+  .chat-form-wrap button[type="submit"]:hover,
+  .chat-form-wrap .hs-button:hover {
+    background: var(--coral-soft) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: var(--shadow-coral-glow) !important;
+  }
+  .chat-form-wrap .legal-consent-container {
+    margin-top: 12px !important; padding: 12px 14px !important;
+    background: rgba(255, 255, 255, 0.015) !important;
+    border: 1px solid var(--line) !important; border-radius: 10px !important;
+    max-height: 110px !important; overflow-y: auto !important;
+  }
+  .chat-form-wrap .legal-consent-container::-webkit-scrollbar { width: 4px; }
+  .chat-form-wrap .legal-consent-container::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+  .chat-form-wrap .legal-consent-container .hs-richtext,
+  .chat-form-wrap .legal-consent-container p,
+  .chat-form-wrap .legal-consent-container span {
+    font-family: 'Geist', sans-serif !important; font-size: 11px !important;
+    line-height: 1.45 !important; color: var(--text-muted) !important;
+  }
+  .chat-form-wrap .legal-consent-container a { color: var(--coral) !important; text-decoration: none !important; }
+  .chat-form-wrap .hs-form-booleancheckbox { margin: 6px 0 !important; }
+  .chat-form-wrap .hs-form-booleancheckbox-display {
+    display: flex !important; align-items: flex-start !important; gap: 10px !important;
+    font-family: 'Geist', sans-serif !important; font-size: 12px !important;
+    color: var(--text-dim) !important; line-height: 1.45 !important; cursor: pointer !important;
+  }
+  .chat-form-wrap .hs-form-booleancheckbox-display input[type="checkbox"] {
+    width: 16px !important; height: 16px !important; min-width: 16px !important;
+    margin-top: 2px !important; accent-color: var(--coral) !important; cursor: pointer !important;
+  }
+  .chat-form-wrap .hs-form-booleancheckbox-display span { font-size: 12px !important; color: var(--text-dim) !important; }
+  .chat-form-wrap .hs-error-msgs, .chat-form-wrap .hs-error-msg {
+    color: #E87171 !important; font-size: 12px !important;
+    margin-top: 6px !important; list-style: none !important;
+  }
+  .chat-form-wrap .hs-form-required { color: var(--coral) !important; }
+  .chat-form-wrap .hs-form .hs-form__virality-link, .chat-form-wrap .sprocket-icon { display: none !important; }
+  .chat-form-wrap .submitted-message {
+    text-align: center !important; font-size: 15px !important;
+    color: var(--text) !important; padding: 24px 0 !important;
+  }
+
+  .chat-trust {
+    margin-top: 18px; text-align: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* UNLOCKED STATE · chat UI */
+  .chat-unlocked { display: flex; flex-direction: column; }
+  .chat-messages {
+    max-height: 540px; min-height: 320px; overflow-y: auto;
+    padding: 24px 28px;
+    scroll-behavior: smooth;
+  }
+  .chat-messages::-webkit-scrollbar { width: 6px; }
+  .chat-messages::-webkit-scrollbar-track { background: transparent; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb:hover { background: var(--coral-line); }
+
+  .chat-messages-inner {
+    display: flex; flex-direction: column; gap: 22px;
+  }
+
+  /* Empty state inside the chat */
+  .chat-empty {
+    text-align: center; padding: 16px 8px;
+  }
+  .chat-empty-eye {
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    color: var(--coral); text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .chat-empty-eye::before {
+    content: ''; width: 6px; height: 6px; background: var(--coral);
+    border-radius: 50%; box-shadow: 0 0 6px var(--coral);
+    animation: pulse-dot-chat 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-dot-chat {
+    0%, 100% { box-shadow: 0 0 6px var(--coral); }
+    50% { box-shadow: 0 0 12px var(--coral); }
+  }
+  .chat-empty h4 {
+    font-family: 'Fraunces', serif; font-size: 19px; font-weight: 500;
+    color: var(--text); margin-bottom: 8px; letter-spacing: -0.01em;
+  }
+  .chat-empty p {
+    font-size: 14px; color: var(--text-dim); max-width: 480px;
+    margin: 0 auto 18px; line-height: 1.55;
+  }
+  .chat-suggestions {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    max-width: 540px; margin: 0 auto;
+  }
+  .chat-sug {
+    padding: 10px 12px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px;
+    color: var(--text-dim); font-size: 12.5px; line-height: 1.4;
+    text-align: left; cursor: pointer;
+    font-family: 'Geist', sans-serif;
+    transition: all 0.2s var(--ease-emphatic);
+  }
+  .chat-sug:hover {
+    border-color: var(--coral-line); color: var(--text);
+    background: var(--surface);
+  }
+  .chat-sug .sug-tag {
+    display: block; font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; color: var(--coral);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px;
+  }
+
+  /* Message bubbles */
+  .chat-msg { animation: chat-fade 0.3s ease forwards; }
+  @keyframes chat-fade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .chat-msg.user {
+    align-self: flex-end; max-width: 80%;
+    padding: 12px 16px;
+    background: var(--coral-dim); border: 1px solid var(--coral-line);
+    border-radius: 14px 14px 4px 14px;
+    color: var(--text); font-size: 14.5px; line-height: 1.5;
+    white-space: pre-wrap; word-wrap: break-word;
+  }
+  .chat-msg.bot { align-self: stretch; padding: 0 4px; }
+  .chat-msg.bot .bot-head {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+  }
+  .chat-msg.bot .bot-avatar {
+    width: 22px; height: 22px; background: var(--coral);
+    clip-path: polygon(0 0, 70% 0, 70% 30%, 100% 30%, 100% 100%, 30% 100%, 30% 70%, 0 70%);
+  }
+  .chat-msg.bot .bot-name {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px;
+    color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;
+  }
+  .chat-msg.bot .bot-body { color: var(--text); font-size: 14.5px; line-height: 1.6; }
+
+  /* Markdown styling within bot message */
+  .chat-msg.bot .bot-body h1,
+  .chat-msg.bot .bot-body h2,
+  .chat-msg.bot .bot-body h3 {
+    font-family: 'Fraunces', serif; font-weight: 500;
+    color: var(--text); margin: 18px 0 8px; line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .chat-msg.bot .bot-body h1 { font-size: 19px; }
+  .chat-msg.bot .bot-body h2 { font-size: 17px; }
+  .chat-msg.bot .bot-body h3 { font-size: 15px; }
+  .chat-msg.bot .bot-body p {
+    margin: 0 0 12px; color: var(--text-dim); font-size: 14px; line-height: 1.6;
+  }
+  .chat-msg.bot .bot-body p:last-child { margin-bottom: 0; }
+  .chat-msg.bot .bot-body strong { color: var(--text); font-weight: 600; }
+  .chat-msg.bot .bot-body em { color: var(--coral-soft); font-style: italic; }
+  .chat-msg.bot .bot-body ul, .chat-msg.bot .bot-body ol {
+    padding-left: 18px; margin: 0 0 12px; color: var(--text-dim);
+  }
+  .chat-msg.bot .bot-body li { margin-bottom: 5px; font-size: 14px; line-height: 1.55; }
+  .chat-msg.bot .bot-body li::marker { color: var(--coral); }
+  .chat-msg.bot .bot-body blockquote {
+    border-left: 3px solid var(--coral); padding: 8px 14px;
+    margin: 12px 0; background: var(--coral-dim);
+    border-radius: 0 8px 8px 0;
+    color: var(--text); font-family: 'Fraunces', serif;
+    font-style: italic; font-size: 14.5px;
+  }
+  .chat-msg.bot .bot-body blockquote p { color: var(--text); margin-bottom: 0; }
+  .chat-msg.bot .bot-body code {
+    font-family: 'JetBrains Mono', monospace; font-size: 12.5px;
+    color: var(--coral-soft); background: rgba(232, 148, 86, 0.08);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .chat-msg.bot .bot-body pre {
+    background: var(--bg); border: 1px solid var(--line-strong);
+    border-radius: 8px; padding: 12px 14px;
+    margin: 12px 0; overflow-x: auto;
+  }
+  .chat-msg.bot .bot-body pre code {
+    background: transparent; padding: 0; color: var(--text-dim);
+    font-size: 12.5px; line-height: 1.5;
+  }
+  .chat-msg.bot .bot-body hr {
+    border: none; border-top: 1px dashed var(--line); margin: 16px 0;
+  }
+
+  /* Streaming cursor */
+  .cursor {
+    display: inline-block; width: 7px; height: 14px;
+    background: var(--coral); margin-left: 2px;
+    vertical-align: text-bottom;
+    animation: cursor-blink 1.1s steps(2) infinite;
+  }
+  @keyframes cursor-blink {
+    0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0; }
+  }
+
+  /* Copy post button */
+  .chat-msg.bot .copy-btn {
+    margin-top: 12px; padding: 6px 12px;
+    background: transparent; border: 1px solid var(--line-strong);
+    border-radius: 100px; color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    transition: all 0.2s var(--ease-emphatic);
+  }
+  .chat-msg.bot .copy-btn:hover {
+    color: var(--coral); border-color: var(--coral-line);
+    background: var(--coral-dim);
+  }
+  .chat-msg.bot .copy-btn.copied {
+    color: var(--good); border-color: rgba(111, 207, 151, 0.4);
+    background: rgba(111, 207, 151, 0.08);
+  }
+  .chat-msg.bot .copy-btn svg { width: 11px; height: 11px; }
+
+  .chat-msg.error {
+    align-self: stretch; padding: 12px 16px;
+    background: rgba(232, 113, 113, 0.08); border: 1px solid rgba(232, 113, 113, 0.22);
+    border-radius: 10px; color: var(--bad);
+    font-size: 13.5px; line-height: 1.5;
+  }
+  .chat-msg.error strong { color: var(--bad); }
+
+  /* Input area */
+  .chat-input-wrap {
+    border-top: 1px solid var(--line);
+    padding: 14px 20px 16px;
+    background: var(--surface);
+  }
+  .chat-input-card {
+    display: flex; gap: 10px; align-items: flex-end;
+    padding: 10px 12px;
+    background: var(--bg); border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    transition: border-color 0.25s var(--ease-emphatic),
+                box-shadow 0.25s var(--ease-emphatic);
+  }
+  .chat-input-card:focus-within {
+    border-color: var(--coral-line);
+    box-shadow: 0 0 0 3px var(--coral-dim);
+  }
+  .chat-input-textarea {
+    flex: 1; min-height: 22px; max-height: 160px;
+    background: transparent; border: none; outline: none;
+    color: var(--text); font-family: 'Geist', sans-serif;
+    font-size: 14.5px; line-height: 1.5;
+    resize: none; padding: 4px 0;
+    overflow-y: auto;
+  }
+  .chat-input-textarea::placeholder { color: var(--text-muted); }
+  .chat-input-textarea::-webkit-scrollbar { width: 4px; }
+  .chat-input-textarea::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+
+  .chat-send-btn {
+    flex-shrink: 0; width: 32px; height: 32px;
+    background: var(--coral); color: var(--bg);
+    border: none; border-radius: 50%;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s var(--ease-emphatic);
+  }
+  .chat-send-btn:hover:not(:disabled) {
+    background: var(--coral-soft);
+    box-shadow: var(--shadow-coral-glow);
+    transform: translateY(-1px);
+  }
+  .chat-send-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .chat-send-btn svg { width: 14px; height: 14px; }
+
+  .chat-input-foot {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+    color: var(--text-muted); padding: 0 4px;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .chat-input-foot kbd {
+    font-family: 'JetBrains Mono', monospace;
+    padding: 2px 5px; background: var(--bg-2);
+    border: 1px solid var(--line); border-radius: 3px;
+    color: var(--text-dim); font-size: 9px;
+  }
+  .chat-reset {
+    border: 1px solid var(--line-strong); background: transparent;
+    color: var(--text-muted); font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; padding: 4px 10px; border-radius: 100px;
+    cursor: pointer; text-transform: uppercase; letter-spacing: 0.08em;
+    transition: all 0.2s var(--ease-emphatic);
+  }
+  .chat-reset:hover { color: var(--text); border-color: var(--coral-line); }
+
+  @media (max-width: 720px) {
+    .chat-locked { padding: 28px 22px 24px; }
+    .chat-messages { padding: 18px 18px; max-height: 480px; }
+    .chat-suggestions { grid-template-columns: 1fr; }
+    .chat-input-wrap { padding: 12px 14px 14px; }
+    .chat-msg.user { max-width: 90%; font-size: 14px; }
+    .chat-msg.bot .bot-body { font-size: 14px; }
+  }
+</style>
+</head>
+<body id="top">
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="#top" class="brand" aria-label="Volver al inicio">
+      <span class="brand-mark"></span>
+      neety
+    </a>
+    <a href="https://agendar.neety.com" class="topbar-cta" target="_blank" rel="noopener">Reservar 30 min →</a>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow">Recurso · LinkedIn B2B</span>
+    <h1>LinkedIn no es una <em>lotería</em>.</h1>
+    <p class="lede">
+      Le tiré las llaves de mi LinkedIn a Claude. Monté un sistema que escanea outliers de mi nicho, identifica patrones y critica mis borradores antes de publicar. <strong>El 71% no pasa el filtro</strong>. Los que pasan, traen reuniones para Neety.
+    </p>
+    <p class="lede">
+      Esta es la guía completa: el test mental que aplica a cada borrador, los <strong>9 arquetipos de hook</strong> que más outliers producen, las <strong>5 estructuras</strong> que convierten, el timing, las plantillas, y el <strong>checklist de 24 checks</strong>. Sin teoría — lo que funciona ahora.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">93%</div>
+        <div class="stat-label">Publica a ciegas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">71%</div>
+        <div class="stat-label">Borradores rechazados</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">24</div>
+        <div class="stat-label">Checks por post</div>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="Índice">
+      <a href="#probarlo">★ · Pruébalo</a>
+      <a href="#bucle">00 · El bucle roto</a>
+      <a href="#tesis">01 · El test win/lose</a>
+      <a href="#pilares">02 · 3 pilares</a>
+      <a href="#hooks">03 · 9 hooks</a>
+      <a href="#estructuras">04 · 5 estructuras</a>
+      <a href="#levers">05 · 5 levers</a>
+      <a href="#uno">06 · Regla del UNO</a>
+      <a href="#formato">07 · Formato</a>
+      <a href="#timing">08 · Timing</a>
+      <a href="#checklist">09 · 24 checks</a>
+      <a href="#plantillas">10 · Plantillas</a>
+      <a href="#trampa">11 · Lead magnet</a>
+      <a href="#comentar">12 · Comentar</a>
+      <a href="#sistema">13 · 1 página</a>
+      <a href="#iker">Iker</a>
+    </nav>
+  </section>
+
+  <!-- ======================================================
+       PRUÉBALO · Chat Post Creator (gated by HubSpot form)
+       ====================================================== -->
+  <section id="probarlo">
+    <div class="section-head">
+      <span class="section-number">★</span>
+      <h2>Pruébalo · pásame tu <em>idea</em></h2>
+    </div>
+    <p class="section-intro">Antes del playbook, prueba el sistema. Pásame una idea cruda — pilar emocional, audiencia, dato concreto si tienes — y te devuelvo un post listo para pegar en LinkedIn aplicando los <strong>9 arquetipos de hook</strong> + las <strong>5 estructuras</strong> + los <strong>24 checks</strong>.</p>
+
+    <div class="chat-card">
+
+      <!-- LOCKED: gate antes de poder usar el chat -->
+      <div class="chat-locked" id="chat-locked">
+        <div class="chat-lock-head">
+          <span class="lock-icon">🔒</span>
+          <h3>Desbloquea el chat con tu <em>email</em></h3>
+          <p>Solo para que sepamos quién está usando el sistema. Sin spam · solo te llega cuando hay algo nuevo del playbook.</p>
+        </div>
+        <div class="chat-form-wrap">
+          <div class="hs-form-container">
+            <script src="https://js-eu1.hsforms.net/forms/embed/145372616.js" defer></script>
+            <div class="hs-form-frame" data-region="eu1" data-form-id="fdd8e527-1a0a-470c-abfd-6e05678fce19" data-portal-id="145372616"></div>
+          </div>
+        </div>
+        <div class="chat-trust">— Tu email no se comparte con nadie —</div>
+      </div>
+
+      <!-- UNLOCKED: chat real (se muestra tras submit) -->
+      <div class="chat-unlocked" id="chat-unlocked" style="display: none;">
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-messages-inner" id="chat-messages-inner">
+            <div class="chat-empty" id="chat-empty">
+              <span class="chat-empty-eye">Post Creator · Neety</span>
+              <h4>Pásame tu idea. Te monto el post.</h4>
+              <p>Cuanto más específico (audiencia, dato, anécdota, pilar emocional), mejor el output. Aplicaré el playbook entero antes de devolvértelo.</p>
+              <div class="chat-suggestions">
+                <button class="chat-sug" data-text="Quiero un post sobre cómo el outbound B2B clásico está muerto. Va para founders y SDRs B2B. Pilar: miedo / FOMO. Hook tipo belief breaker.">
+                  <span class="sug-tag">Belief Breaker · Miedo</span>
+                  Outbound B2B clásico está muerto
+                </button>
+                <button class="chat-sug" data-text="Post de confesión: hace 6 meses estuve a punto de cerrar Neety porque no entendía por qué nuestros mensajes no funcionaban. Lección: las señales B2B importan más que el copy. Pilar: deseo.">
+                  <span class="sug-tag">Personal Confession · Deseo</span>
+                  Estuve a punto de cerrar Neety
+                </button>
+                <button class="chat-sug" data-text="Hot take: las herramientas de IA para SDR están entrenando una generación de comerciales que no saben vender. Quiero defender la postura con 3 datos. Pilar: curiosidad.">
+                  <span class="sug-tag">Hot Take · Curiosidad</span>
+                  Las IA para SDR crean malos vendedores
+                </button>
+                <button class="chat-sug" data-text="Lista numerada: los 5 errores más comunes que veo en outbound industrial cuando audito a mis clientes. Pilar: deseo. Estructura: Hook → Lista → CTA.">
+                  <span class="sug-tag">List Promise · Deseo</span>
+                  5 errores en outbound industrial
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chat-input-wrap">
+          <form class="chat-input-card" id="chat-form">
+            <textarea
+              id="chat-input"
+              class="chat-input-textarea"
+              placeholder="Pásame tu idea…"
+              rows="1"
+              autocomplete="off"
+            ></textarea>
+            <button type="submit" id="chat-send" class="chat-send-btn" aria-label="Enviar" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+          <div class="chat-input-foot">
+            <span><kbd>Enter</kbd> enviar · <kbd>Shift+Enter</kbd> nueva línea</span>
+            <button id="chat-reset" class="chat-reset">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 00 · BUCLE -->
+  <section id="bucle">
+    <div class="section-head">
+      <span class="section-number">00</span>
+      <h2>Por qué la mayoría está <em>perdiendo</em></h2>
+    </div>
+
+    <div class="callout">
+      <span class="kicker">El patrón que se repite</span>
+      <p class="quote">El 93% publica a ciegas. <em>Hooks que cree buenos, estructuras que cree que funcionan, esperando que suene la flauta.</em></p>
+      <p>LinkedIn no es una lotería. Es un juego con reglas públicas — solo que casi nadie las estudia. Las impresiones del feed B2B se las llevan unos pocos perfiles que han descifrado los patrones. El resto compite por las migajas.</p>
+    </div>
+
+    <p class="section-intro" style="margin-top: 32px;">Esta guía es la destilación de cientos de posts outlier trackeados (definimos outlier como un post que supera al menos <strong>3× el engagement promedio</strong> de su autor), los patrones repetidos en B2B / SaaS / ventas, y 2 semanas de publicación real midiendo <em>qué movió pipeline y qué fue fluff</em>.</p>
+  </section>
+
+  <!-- 01 · TESIS -->
+  <section id="tesis">
+    <div class="section-head">
+      <span class="section-number">01</span>
+      <h2>La tesis raíz: el <em>win/lose test</em></h2>
+    </div>
+
+    <div class="callout">
+      <span class="kicker">El test mental antes de cada borrador</span>
+      <p class="quote">Un post <em>gana</em> cuando hace dos cosas a la vez:</p>
+      <p style="font-size: 16px;"><strong>(a)</strong> Explica cómo funciona realmente un sistema oculto — un mecanismo, un incentivo, una regla de distribución, un patrón que la mayoría de tu audiencia no ve.</p>
+      <p style="font-size: 16px;"><strong>(b)</strong> Rompe una creencia comúnmente aceptada en las primeras 1-3 líneas.</p>
+    </div>
+
+    <div class="comparison">
+      <div class="compare-card good">
+        <span class="compare-tag">✓ Gana</span>
+        <h4>Sistema oculto + creencia rota</h4>
+        <p>Enseñas algo que la mayoría no ve <strong>y</strong> rompes una creencia común antes de que el lector haya tenido tiempo de defender la suya.</p>
+      </div>
+      <div class="compare-card bad">
+        <span class="compare-tag">✕ Pierde</span>
+        <h4>El test del ghostwriter</h4>
+        <p>Si cambias el nombre del autor por otro del nicho y el contenido sigue siendo igual de creíble, <strong>lo podría haber escrito cualquiera</strong>. Solo añade ruido al feed.</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 22px; font-size: 15px;"><strong>El test se aplica antes de empezar a escribir, no al final.</strong> Si no tienes una creencia que romper o un mecanismo que enseñar, edita la idea hasta que aparezca o pasa a otra.</p>
+  </section>
+
+  <!-- 02 · PILARES -->
+  <section id="pilares">
+    <div class="section-head">
+      <span class="section-number">02</span>
+      <h2>Los 3 pilares psicológicos · elige <em>UNO</em></h2>
+    </div>
+    <p class="section-intro">Cada post viral dispara <strong>un</strong> pilar emocional al máximo. No tres. Cuando intentas tocar curiosidad, miedo y deseo a la vez, el resultado se diluye — el lector no sabe qué emoción está sintiendo y no actúa.</p>
+
+    <div class="pillars-grid">
+
+      <div class="pillar-card">
+        <div class="pillar-icon">🔍</div>
+        <h3>Curiosidad</h3>
+        <p class="pillar-desc">Le abres un loop al lector y solo lo cierras al final del post (o lo dejas abierto del todo).</p>
+        <ul class="pillar-bullets">
+          <li><strong>Curiosity gap</strong>: "La razón real es…"</li>
+          <li><strong>Reversal</strong>: "No es sobre X, sino Y"</li>
+          <li><strong>Contrarian opener</strong>: "Nadie te habla de…"</li>
+          <li><strong>Insider view</strong>: "Behind the scenes de…"</li>
+          <li><strong>Open loop</strong>: hooks con `:`, `…`, `👇`</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon">⚠️</div>
+        <h3>Miedo / FOMO</h3>
+        <p class="pillar-desc">Le señalas al lector que se está quedando atrás o que algo le va a costar caro si no actúa.</p>
+        <ul class="pillar-bullets">
+          <li><strong>Obsolescencia</strong>: "X ha muerto"</li>
+          <li><strong>Bandwagon</strong>: "Todos están migrando a…"</li>
+          <li><strong>Quedarse fuera</strong>: "No te quedes fuera"</li>
+          <li><strong>Stakes concretos</strong>: "Te va a costar X€"</li>
+          <li><strong>Urgencia temporal</strong>: "antes de que sea tarde"</li>
+        </ul>
+      </div>
+
+      <div class="pillar-card">
+        <div class="pillar-icon">🎯</div>
+        <h3>Deseo</h3>
+        <p class="pillar-desc">Le muestras al lector un resultado deseable + el camino concreto para llegar a él.</p>
+        <ul class="pillar-bullets">
+          <li><strong>Money proof</strong>: "$20K MRR", "12k€"</li>
+          <li><strong>Personal proof</strong>: "Lo construí en un weekend"</li>
+          <li><strong>Speed</strong>: "en 30 minutos", "ahorra 10h/semana"</li>
+          <li><strong>Sistema con nombre</strong>: "mi playbook"</li>
+          <li><strong>Método numerado</strong>: "5 formas de…"</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p style="margin-top: 22px; font-size: 15px;"><strong>Regla:</strong> antes de escribir, marca cuál de los 3 pilares vas a maximizar. El cuerpo del post debe reforzarlo, no diluirlo.</p>
+  </section>
+
+  <!-- 03 · HOOKS -->
+  <section id="hooks">
+    <div class="section-head">
+      <span class="section-number">03</span>
+      <h2>Los 9 arquetipos de <em>hook</em></h2>
+    </div>
+    <p class="section-intro">El hook es la línea más importante del post. Si no funciona, el cuerpo no se lee. LinkedIn corta a ~140 caracteres en móvil — todo lo que va detrás de "…ver más" lo pierde el 60% de tu audiencia.</p>
+
+    <div class="hooks-grid">
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 01 · Pattern Interrupt</div>
+        <h4>Le rompes al lector lo que estaba pensando hacer</h4>
+        <p>Una orden, un freno, un "para".</p>
+        <span class="hook-quote">"Si estás haciendo cold email a empresas industriales como hace 5 años, estás quemando dinero."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 02 · Belief Breaker</div>
+        <h4>Nombras una creencia común y la marcas como falsa</h4>
+        <p>Se instala en la primera línea.</p>
+        <span class="hook-quote">"Todo el mundo dice que el outbound está muerto. Es mentira. Lo que está muerto es tu copy."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 03 · Data Shock</div>
+        <h4>Una cifra específica y sorprendente</h4>
+        <p>Concreto y pequeño funciona mejor que grande y vago.</p>
+        <span class="hook-quote">"Analicé 200 emails outbound de SDRs B2B este mes. Solo el 3% tenía lo único que importa."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 04 · Curiosity Gap</div>
+        <h4>Abres un loop sin spoilear el desenlace</h4>
+        <p>Promete una respuesta sin entregarla en la primera línea.</p>
+        <span class="hook-quote">"La razón por la que tu mejor cliente no contestará tiene 3 letras. Y no es CRM."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 05 · Personal Confession</div>
+        <h4>Una vulnerabilidad concreta que da credibilidad</h4>
+        <p>Específico y fechado, no genérico.</p>
+        <span class="hook-quote">"Hace 6 meses perdí mi mayor cliente B2B. Lo que aprendí cambió cómo vendo en industrial."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 06 · Hot Take / Contrarian</div>
+        <h4>Postura impopular en tu nicho con datos para defenderla</h4>
+        <p>Sin matiz en la primera línea — el matiz va en el cuerpo.</p>
+        <span class="hook-quote">"Vender por LinkedIn ya no es vender. Es subastar atención al peor postor."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 07 · List Promise</div>
+        <h4>Un número específico + un beneficio concreto</h4>
+        <p>El número tiene que ser raro: 3, 5, 7, no "varios".</p>
+        <span class="hook-quote">"5 errores que vi en 30 calls de ventas B2B esta semana."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 08 · Direct Callout</div>
+        <h4>Apuntas a un grupo específico para que se sienta interpelado</h4>
+        <p>El grupo más estrecho posible mientras siga siendo grande.</p>
+        <span class="hook-quote">"Founders B2B con menos de 1M ARR: si invertís en marketing antes que en ventas directas, vais a quemar la ronda en 9 meses."</span>
+      </div>
+
+      <div class="hook-card">
+        <div class="hook-num">Hook 09 · How-To</div>
+        <h4>Prometes un resultado concreto + el camino</h4>
+        <p>Cifra de partida + cifra de llegada + el cómo entre medias.</p>
+        <span class="hook-quote">"Cómo pasé de 0 a 30 reuniones B2B/mes con un único email. Sin lead magnet."</span>
+      </div>
+
+    </div>
+
+    <div class="callout" style="margin-top: 32px;">
+      <span class="kicker">Reglas duras del hook</span>
+      <p style="font-size: 15px;">≤ <strong>18 palabras</strong>. <strong>20-140 caracteres</strong> (cabe en preview de móvil). Un <strong>número o nombre propio</strong> en la primera línea sube el click un orden de magnitud.</p>
+      <p style="font-size: 15px;">Cierra con <strong>:</strong>, <strong>…</strong>, <strong>👇</strong> o <strong>👉</strong> <em>solo</em> si vas a resolver luego. Nunca uses palabras vacías: "I'm excited to share", "In today's world", "Game changer", "Leverage", "Synergy".</p>
+    </div>
+  </section>
+
+  <!-- INLINE CTA -->
+  <aside class="inline-cta">
+    <p>¿Tu equipo comercial necesita más reuniones B2B? <strong>Esto que hay aquí lo automatiza Neety</strong> — 30 min con Iker para auditarlo en directo.</p>
+    <a href="https://agendar.neety.com" target="_blank" rel="noopener">Reservar 30 min →</a>
+  </aside>
+
+  <!-- 04 · ESTRUCTURAS -->
+  <section id="estructuras">
+    <div class="section-head">
+      <span class="section-number">04</span>
+      <h2>Las 5 estructuras que mejor <em>convierten</em></h2>
+    </div>
+    <p class="section-intro">Una estructura es el esqueleto del post — el orden en que aparecen los bloques. Estos cinco son los que más se repiten en los outliers.</p>
+
+    <div class="structure-card">
+      <span class="structure-letter">A</span>
+      <h4>Hook → Lista → CTA</h4>
+      <span class="structure-when"><strong>Cuándo:</strong> tienes 3-7 puntos discretos que se sostienen solos</span>
+      <div class="code-mock"><span class="code-h">Hook que promete una lista (con número)</span>
+
+Cuerpo: lista numerada, cada item 1-2 líneas
+1. Item específico
+2. Item específico
+3. Item específico
+…
+
+<span class="code-h">Cierre con UN CTA</span> (pregunta, comenta X, claim final)</div>
+    </div>
+
+    <div class="structure-card">
+      <span class="structure-letter">B</span>
+      <h4>Historia → Lección → CTA</h4>
+      <span class="structure-when"><strong>Cuándo:</strong> tienes una anécdota concreta con un giro</span>
+      <div class="code-mock"><span class="code-h">Hook teaser</span> ("Hace 6 meses cerré el peor deal…")
+
+Cuerpo narrativo:
+- Contexto (1-2 líneas)
+- Punto de tensión (qué pasó / qué fue mal)
+- Giro o lección extraída
+
+<span class="code-h">Cierre que conecta con la audiencia</span></div>
+    </div>
+
+    <div class="structure-card">
+      <span class="structure-letter">C</span>
+      <h4>Problem → Agitate → Solve (PAS)</h4>
+      <span class="structure-when"><strong>Cuándo:</strong> vendes un cambio de framework o herramienta</span>
+      <div class="code-mock"><span class="code-h">Hook nombra el problema</span>
+
+Cuerpo:
+- Agita (consecuencias, anécdota, datos del coste real)
+- Resuelve (tu enfoque o framework)
+
+<span class="code-h">Cierre breve</span></div>
+    </div>
+
+    <div class="structure-card">
+      <span class="structure-letter">D</span>
+      <h4>Contrarian → Prueba → Reframe</h4>
+      <span class="structure-when"><strong>Cuándo:</strong> hot takes que requieren defender la postura</span>
+      <div class="code-mock"><span class="code-h">Hook nombra la creencia común y la rechaza</span>
+
+Cuerpo:
+- 1-3 pruebas concretas (datos, anécdota, lógica)
+- Reframe: "lo que sí funciona es…"
+
+<span class="code-h">Cierre con la versión correcta del consejo</span></div>
+    </div>
+
+    <div class="structure-card">
+      <span class="structure-letter">E</span>
+      <h4>Confesión → Insight → Conclusión</h4>
+      <span class="structure-when"><strong>Cuándo:</strong> construir autoridad por vulnerabilidad</span>
+      <div class="code-mock"><span class="code-h">Hook confesional</span> ("Llevo 3 meses haciendo X mal")
+
+Cuerpo:
+- Detalle concreto del error (cifras, casos, fecha)
+- Insight extraído (qué aprendiste)
+- Cómo lo haces ahora
+
+<span class="code-h">Cierre breve</span></div>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <span class="kicker">Reglas de la estructura</span>
+      <p style="font-size: 15px;">Cada párrafo, <strong>máximo 2-3 líneas</strong>. Una línea blanca entre párrafos. Las listas van en bloque <strong>tight</strong>: NO líneas blancas entre items. <strong>80-400 palabras</strong> totales. <strong>2-3 hashtags</strong> al final, no más, y solo si son del nicho.</p>
+    </div>
+  </section>
+
+  <!-- 05 · LEVERS -->
+  <section id="levers">
+    <div class="section-head">
+      <span class="section-number">05</span>
+      <h2>Los 5 levers de <em>positioning</em></h2>
+    </div>
+    <p class="section-intro">Destilados de un análisis de ~45 founders top en B2B AI / sales (EN + ES). Los aplicas cuando la idea cruda lo permite, sin forzar.</p>
+
+    <div class="data-grid">
+
+      <div class="data-row">
+        <div class="stat-num">01</div>
+        <div>
+          <h4>Posiciona por contraste, no por features</h4>
+          <p>"Most teams do X. We do Y because Z" supera siempre a "We do Y very well". Empieza nombrando lo que hace el resto del sector mal antes de decir lo que tú haces. <em>El contraste activa atención; la auto-promoción la apaga.</em></p>
+        </div>
+      </div>
+
+      <div class="data-row">
+        <div class="stat-num">02</div>
+        <div>
+          <h4>Las cifras de cliente baten a la auto-promoción</h4>
+          <p>"+200 PYMEs, +40% conversión" lanza más lejos que "la mejor plataforma de ventas con IA". <strong>La cifra ancla.</strong> Si en tu narrativa hay una métrica concreta de un cliente real, súbela al hook.</p>
+        </div>
+      </div>
+
+      <div class="data-row">
+        <div class="stat-num">03</div>
+        <div>
+          <h4>Marco de mercado, no descripción de producto</h4>
+          <p>Los contrastes recurrentes que mejor funcionan en B2B: <em>operativa vs operacional</em>, <em>agentic vs tool</em>, <em>signal vs cold volume</em>, <em>ejecución vs gestión</em>. Si tu post empieza con features, lo está vendiendo. Si empieza con un marco de mercado, lo está enseñando.</p>
+        </div>
+      </div>
+
+      <div class="data-row">
+        <div class="stat-num">04</div>
+        <div>
+          <h4>Una palabra de concepto repetida</h4>
+          <p>Reusa <strong>un</strong> término que sea tuyo en cada post. Con 5-10 posts construyes una categoría en la cabeza del lector. Ejemplos: <em>"outbound operativo"</em> (Neety), <em>"PLG enterprise"</em>, <em>"agent stack"</em>.</p>
+        </div>
+      </div>
+
+      <div class="data-row">
+        <div class="stat-num">05</div>
+        <div>
+          <h4>El nombre del founder &gt; el nombre del producto</h4>
+          <p>El post vende al pensador, no al SaaS. Menciona el producto <strong>una vez</strong> cerca del final, casi como firma. <em>Nunca en el hook.</em></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 06 · UNO -->
+  <section id="uno">
+    <div class="section-head">
+      <span class="section-number">06</span>
+      <h2>La regla del <em>UNO</em> en el cierre</h2>
+    </div>
+    <p class="section-intro">Tu post tiene que terminar con <strong>exactamente UNO</strong> de estos cierres. Nunca dos.</p>
+
+    <div class="uno-grid">
+
+      <div class="uno-card">
+        <span class="uno-num">Opción 01</span>
+        <h4>Pregunta opinion-forcing</h4>
+        <p>Una pregunta que <strong>fuerza una postura</strong>. Las preguntas tibias ("¿qué opinas?") no funcionan.</p>
+        <span class="uno-quote">"¿Estás de acuerdo o esto es overrated?"</span>
+      </div>
+
+      <div class="uno-card">
+        <span class="uno-num">Opción 02</span>
+        <h4>Lead-magnet ask</h4>
+        <p>Solo cuando tienes un recurso concreto. El trigger word debe ser específico al recurso, no un genérico tipo "YES".</p>
+        <span class="uno-quote">"Comenta 'GUÍA' y te paso el doc completo de outbound industrial."</span>
+      </div>
+
+      <div class="uno-card">
+        <span class="uno-num">Opción 03</span>
+        <h4>Statement final sin pregunta</h4>
+        <p>Un claim memorable cierra cuando el cuerpo ya hizo el trabajo. <strong>~41% de los outliers</strong> cierran así.</p>
+        <span class="uno-quote">"Esto es el sistema. Lo demás es teatro."</span>
+      </div>
+
+    </div>
+
+    <div class="warn-card">
+      <h4>Lo que NO funciona</h4>
+      <ul>
+        <li>Apilar dos CTAs (lead magnet + pregunta final)</li>
+        <li>"Click the link in bio"</li>
+        <li>"Visit our website"</li>
+        <li>"Check out our latest blog"</li>
+      </ul>
+      <p style="margin-top: 12px; font-size: 13.5px;">LinkedIn penaliza los CTAs que sacan al usuario de la plataforma. Mantén el CTA dentro del feed: comentar, seguir, compartir.</p>
+    </div>
+  </section>
+
+  <!-- 07 · FORMATO -->
+  <section id="formato">
+    <div class="section-head">
+      <span class="section-number">07</span>
+      <h2>Las reglas de <em>formato</em> que casi nadie respeta</h2>
+    </div>
+    <p class="section-intro">Detalles pequeños que separan un post outlier de uno mediocre.</p>
+
+    <div class="rules-wrap">
+
+      <table class="rules-table">
+        <thead>
+          <tr>
+            <th>Regla</th>
+            <th>Por qué</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rule-name">Sin markdown en el cuerpo</td>
+            <td>LinkedIn no renderiza <code>**bold**</code>, <code># headers</code> ni <code>`code`</code>. Los asteriscos aparecen literales en el feed.</td>
+          </tr>
+          <tr>
+            <td class="rule-name">Sin links externos en el cuerpo</td>
+            <td>LinkedIn entierra los posts con links salientes. <strong>Pon el link en el primer comentario.</strong></td>
+          </tr>
+          <tr>
+            <td class="rule-name">Líneas blancas entre párrafos</td>
+            <td>Whitespace = scannable = más read-through. El móvil castiga los muros de texto.</td>
+          </tr>
+          <tr>
+            <td class="rule-name">Listas en bloque tight</td>
+            <td>Items consecutivos sin línea blanca entre ellos. La línea blanca va antes y después del bloque.</td>
+          </tr>
+          <tr>
+            <td class="rule-name">2-3 hashtags max</td>
+            <td>Más se ve <em>desesperado</em>. Y solo del nicho.</td>
+          </tr>
+          <tr>
+            <td class="rule-name">0-1 emojis por párrafo</td>
+            <td>Más se ve a community manager.</td>
+          </tr>
+          <tr>
+            <td class="rule-name">Líneas cortas mezcladas con largas</td>
+            <td>El ritmo visual aumenta retención. Una línea de 4 palabras tras un párrafo largo te recupera al lector.</td>
+          </tr>
+          <tr>
+            <td class="rule-name">No ALL-CAPS de más de 1-2 palabras</td>
+            <td>Suena a venta agresiva.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rules-mobile">
+        <div class="rm-card"><div class="rm-name">Sin markdown en el cuerpo</div><div class="rm-text">LinkedIn no renderiza <code>**bold**</code>, <code># headers</code> ni <code>`code`</code>. Los asteriscos aparecen literales.</div></div>
+        <div class="rm-card"><div class="rm-name">Sin links externos en el cuerpo</div><div class="rm-text">LinkedIn entierra posts con links salientes. <strong>Pon el link en el primer comentario.</strong></div></div>
+        <div class="rm-card"><div class="rm-name">Líneas blancas entre párrafos</div><div class="rm-text">Whitespace = scannable = más read-through.</div></div>
+        <div class="rm-card"><div class="rm-name">Listas en bloque tight</div><div class="rm-text">Items consecutivos sin línea blanca entre ellos.</div></div>
+        <div class="rm-card"><div class="rm-name">2-3 hashtags max</div><div class="rm-text">Más se ve desesperado. Solo del nicho.</div></div>
+        <div class="rm-card"><div class="rm-name">0-1 emojis por párrafo</div><div class="rm-text">Más se ve a community manager.</div></div>
+        <div class="rm-card"><div class="rm-name">Líneas cortas + largas</div><div class="rm-text">El ritmo visual aumenta retención.</div></div>
+        <div class="rm-card"><div class="rm-name">No ALL-CAPS de más de 2 palabras</div><div class="rm-text">Suena a venta agresiva.</div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 08 · TIMING -->
+  <section id="timing">
+    <div class="section-head">
+      <span class="section-number">08</span>
+      <h2>El <em>timing</em>: cuándo publicar</h2>
+    </div>
+    <p class="section-intro">Después de trackear publicaciones B2B durante meses, los patrones consistentes.</p>
+
+    <div class="timing-grid" style="margin-bottom: 16px;">
+      <div class="timing-card">
+        <h4>Mejores días</h4>
+        <ul>
+          <li><strong>Martes</strong> · mayor outlier ratio (≈ +6.84× avg) y mayor volumen de outliers totales en B2B</li>
+          <li><strong>Miércoles · jueves</strong> · segundos mejores con poca diferencia</li>
+          <li><strong>Lunes</strong> · tibio (revisando email, no consumiendo feed)</li>
+          <li><strong>Viernes / fin de semana</strong> · mátelos. Feed de ocio, B2B no encaja</li>
+        </ul>
+      </div>
+      <div class="timing-card">
+        <h4>Mejores horas (timezone local)</h4>
+        <ul>
+          <li><strong>11:00–12:00</strong> · pico mañanero, gente entre reuniones</li>
+          <li><strong>14:00–15:00</strong> · segundo pico, sobremesa</li>
+          <li><strong>18:00–19:00</strong> · tercer pico para perfiles internacionales</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timing-grid">
+      <div class="timing-card">
+        <h4>Cadencia</h4>
+        <ul>
+          <li><strong>3-5 posts/semana</strong> · sweet spot para construir audiencia sin saturar</li>
+          <li><strong>1 post/día como máximo</strong> · si publicas dos, el segundo canibaliza al primero</li>
+          <li><strong>No publiques 2 posts el mismo día</strong> · LinkedIn reduce alcance del segundo</li>
+        </ul>
+      </div>
+      <div class="timing-card">
+        <h4>Ventana de oro · primeros 60 minutos</h4>
+        <ul>
+          <li>Si no recibes <strong>5+ likes / 1-2 comentarios</strong> en la primera hora, LinkedIn deja de distribuir</li>
+          <li>Tras publicar, <strong>avisa a 3-5 contactos</strong> para que comenten en los primeros 30 min</li>
+          <li>Que el comentario sea <em>sustancioso</em>, no genérico</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INLINE CTA 2 -->
+  <aside class="inline-cta">
+    <p>Tener LinkedIn afilado <strong>no escala el pipeline solo</strong>. Lo que escala es el sistema entero — outbound + señales + IA. <strong>Te lo enseño en 30 min</strong>.</p>
+    <a href="https://agendar.neety.com" target="_blank" rel="noopener">Reservar 30 min →</a>
+  </aside>
+
+  <!-- 09 · CHECKLIST -->
+  <section id="checklist">
+    <div class="section-head">
+      <span class="section-number">09</span>
+      <h2>El <em>checklist</em> de 24 checks pre-publicación</h2>
+    </div>
+    <p class="section-intro">Lo que hace mi sistema antes de aprobar un borrador. Si tu post no pasa, reescríbelo o pasa a otra idea.</p>
+
+    <div class="check-group">
+      <div class="check-group-head">
+        <h4>🪝 Hook</h4>
+        <span class="weight">Peso · 35%</span>
+      </div>
+      <ul class="check-list">
+        <li>Contiene un número específico (3×, 47%, 20K, 10 horas…)</li>
+        <li>≤ 18 palabras</li>
+        <li>Cierra con loop abierto (<code>:</code>, <code>…</code>, <code>👇</code>) o claim cerrado fuerte</li>
+        <li>20-140 caracteres (cabe en preview de LinkedIn móvil)</li>
+        <li>Nombra algo específico (tool, industria, nombre propio)</li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-head">
+        <h4>🏗️ Estructura</h4>
+        <span class="weight">Peso · 25%</span>
+      </div>
+      <ul class="check-list">
+        <li>Lista numerada / con bullets de 3+ items</li>
+        <li>Al menos 2 métricas concretas en el cuerpo</li>
+        <li>80-400 palabras totales</li>
+        <li>Abre un loop antes de la resolución</li>
+        <li>Sin párrafos de más de 3 líneas</li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-head">
+        <h4>🎨 Formato</h4>
+        <span class="weight">Peso · 18%</span>
+      </div>
+      <ul class="check-list">
+        <li>Sin links externos en el cuerpo</li>
+        <li>Líneas blancas entre párrafos</li>
+        <li>Listas en bloque tight (sin línea blanca entre items)</li>
+        <li>Algún anchor visual (→, ↳, ▶, 👉, 👇, ✅, ❌, 🔥, 💡)</li>
+        <li>No más de 2 ALL-CAPS de 5+ chars y ≤ 8 emojis totales</li>
+        <li>2+ líneas cortas (≤ 40 chars) para romper ritmo</li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-head">
+        <h4>📣 CTA</h4>
+        <span class="weight">Peso · 15%</span>
+      </div>
+      <ul class="check-list">
+        <li>CTA en los últimos 200 caracteres</li>
+        <li>Termina en <code>?</code> o con claim final fuerte</li>
+        <li>No "click", "haz clic", "link in bio"</li>
+        <li><strong>Exactamente UNO</strong> · no apilar lead-magnet + pregunta</li>
+      </ul>
+    </div>
+
+    <div class="check-group">
+      <div class="check-group-head">
+        <h4>🎯 Topic fit</h4>
+        <span class="weight">Peso · 12%</span>
+      </div>
+      <ul class="check-list">
+        <li>Keywords on-niche (ai, llm, agent, sdr, outbound, sales, ventas, b2b, saas, growth…)</li>
+        <li>Nombra una herramienta específica (Claude, HubSpot, Clay, Apollo, n8n, Make…)</li>
+        <li>Referencia algo reciente (esta semana, este mes, este año)</li>
+        <li>0-3 hashtags max</li>
+      </ul>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <span class="kicker">Y dos tests universales</span>
+      <p style="font-size: 16px;"><strong>El test win/lose:</strong> ¿enseña un sistema oculto Y rompe una creencia común?</p>
+      <p style="font-size: 16px;"><strong>El test ghostwriter:</strong> si cambias el nombre del autor por otro del nicho, ¿sigue teniendo la misma credibilidad? Si la respuesta es sí, está demasiado genérico.</p>
+    </div>
+  </section>
+
+  <!-- 10 · PLANTILLAS -->
+  <section id="plantillas">
+    <div class="section-head">
+      <span class="section-number">10</span>
+      <h2>Plantillas listas para <em>copiar</em></h2>
+    </div>
+    <p class="section-intro">Sin contexto, son palabras. Con tu data y tu cliente, son outbound que cierra.</p>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">Hook · Pattern Interrupt</span>
+      <h4>Estructura</h4>
+      <div class="plantilla-mock">Si [estás haciendo X] como [se hacía hace 5 años], [estás perdiendo Y].</div>
+      <div class="plantilla-example">"Si estás haciendo outbound industrial como hace 5 años, estás quemando dinero."</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">Hook · Belief Breaker</span>
+      <h4>Estructura</h4>
+      <div class="plantilla-mock">Todo el mundo dice [creencia común]. Es mentira.
+[Lo que pasa en realidad].</div>
+      <div class="plantilla-example">"Todo el mundo dice que el cold email está muerto. Es mentira. Lo que está muerto es tu copy."</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">Hook · Data Shock</span>
+      <h4>Estructura</h4>
+      <div class="plantilla-mock">Analicé [N] [casos] de [nicho] [periodo]. Solo el [%] [tenía / hizo] [insight].</div>
+      <div class="plantilla-example">"Analicé 200 emails outbound de SDRs B2B este mes. Solo el 3% tenía lo único que importa."</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">Hook · Personal Confession</span>
+      <h4>Estructura</h4>
+      <div class="plantilla-mock">Hace [tiempo] [cosa que pasó / fracaso].
+Lo que aprendí cambió cómo [sigues haciendo X].</div>
+      <div class="plantilla-example">"Hace 6 meses perdí mi mayor cliente B2B. Lo que aprendí cambió cómo vendo en industrial."</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">Hook · Contrarian Hot Take</span>
+      <h4>Estructura</h4>
+      <div class="plantilla-mock">[Industria / actividad] ya no es [lo que crees].
+Es [reframe].</div>
+      <div class="plantilla-example">"Vender por LinkedIn ya no es vender. Es subastar atención al peor postor."</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">Estructura · Lista numerada (Hook → List → CTA)</span>
+      <h4>Esqueleto completo</h4>
+      <div class="plantilla-mock">[HOOK CON NÚMERO]
+
+[1-2 líneas de contexto]
+
+[N] [items / errores / patrones / pasos]:
+
+1. [Item específico — 1-2 líneas]
+2. [Item específico — 1-2 líneas]
+3. [Item específico — 1-2 líneas]
+…
+
+[1-2 líneas de cierre o reflexión]
+
+[CTA único: pregunta, lead-magnet o statement final]</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">Estructura · Historia con giro</span>
+      <h4>Esqueleto completo</h4>
+      <div class="plantilla-mock">[HOOK TEASER]
+
+[2-3 líneas de contexto: cuándo, dónde, con quién]
+
+[2-3 líneas del momento de tensión]
+
+[2-3 líneas del giro / desenlace]
+
+[Lección o insight extraído]
+
+[CTA]</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">CTA · Lead magnet específico</span>
+      <h4>Estructura</h4>
+      <div class="plantilla-mock">He resumido todo en [recurso concreto].
+
+Comenta '[PALABRA TRIGGER]' y te lo paso.</div>
+    </div>
+
+    <div class="plantilla-block">
+      <span class="plantilla-tag">CTA · Pregunta opinion-forcing</span>
+      <h4>Estructura</h4>
+      <div class="plantilla-mock">[Afirmación que fuerza posicionarse].
+
+¿[Pregunta que obliga a tomar lado]?</div>
+    </div>
+  </section>
+
+  <!-- 11 · TRAMPA LEAD MAGNET -->
+  <section id="trampa">
+    <div class="section-head">
+      <span class="section-number">11</span>
+      <h2>La <em>trampa</em> del lead magnet</h2>
+    </div>
+    <p class="section-intro">El "comenta X y te lo mando" es un cierre <strong>legítimamente fuerte</strong> cuando el post regala un recurso valioso. Es un cierre <strong>que rompe credibilidad</strong> cuando se aplica a posts que no regalan nada.</p>
+
+    <div class="comparison" style="margin-bottom: 24px;">
+      <div class="compare-card good">
+        <span class="compare-tag">✓ Úsalo cuando</span>
+        <h4>Tienes un recurso real</h4>
+        <p>PDF / plantilla / dataset / video / framework concreto. <strong>Específico al post</strong> — no un genérico "te paso info útil". Trigger word específico al recurso ("PLANTILLA", "GUÍA"), no genérico ("YES", "DAME").</p>
+      </div>
+      <div class="compare-card bad">
+        <span class="compare-tag">✕ NO lo uses cuando</span>
+        <h4>El "recurso" es vago</h4>
+        <p>El post es una opinión sin entregable. El recurso es vago ("te paso info útil"). Solo lo aplicas porque viste que a otros les funciona.</p>
+      </div>
+    </div>
+
+    <div class="warn-card" style="background: var(--coral-dim); border-color: var(--coral-line);">
+      <h4 style="color: var(--coral);">Test rápido</h4>
+      <p style="margin: 0; font-size: 14px;">Si alguien comenta el trigger word y le mandas algo de 4 líneas que se podría haber dicho en el post, <strong>has roto la promesa</strong>. La próxima vez te ignoran.</p>
+    </div>
+  </section>
+
+  <!-- 12 · COMENTAR -->
+  <section id="comentar">
+    <div class="section-head">
+      <span class="section-number">12</span>
+      <h2>El paso que casi nadie da: <em>comentar &gt; publicar</em></h2>
+    </div>
+    <p class="section-intro">Publicar tu propio post es solo el 50% del juego. El otro 50% es comentar bien en posts virales del nicho. Un comentario sustancioso en un post con 50K impresiones te puede traer más impresiones que tu propio post — y construye autoridad sin generar contenido nuevo cada día.</p>
+
+    <div class="rules-wrap">
+      <table class="rules-table">
+        <thead>
+          <tr>
+            <th>Ángulo</th>
+            <th>Qué hace</th>
+            <th>Cuándo usarlo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rule-name">💪 Reinforce</td>
+            <td>Refuerzas el punto del autor con tu experiencia o datos</td>
+            <td>Posts con tesis sólidas que quieres amplificar</td>
+          </tr>
+          <tr>
+            <td class="rule-name">📊 Contrarian · data</td>
+            <td>Cuestionas un número del post con un counter-figure</td>
+            <td>Posts que citan métricas que conoces bien</td>
+          </tr>
+          <tr>
+            <td class="rule-name">🧱 Contrarian · premise</td>
+            <td>Atacas la base del argumento, no la conclusión</td>
+            <td>Posts cuyo framework está mal construido</td>
+          </tr>
+          <tr>
+            <td class="rule-name">🎯 Contrarian · survivorship</td>
+            <td>Señalas que el caso es la excepción, no la regla</td>
+            <td>Posts inspiracionales tipo "lo logré, tú puedes"</td>
+          </tr>
+          <tr>
+            <td class="rule-name">🔄 Reframe</td>
+            <td>Mueves la conversación a otro ángulo más interesante</td>
+            <td>Posts que tocan algo importante por la cara incorrecta</td>
+          </tr>
+          <tr>
+            <td class="rule-name">➕ Add missing</td>
+            <td>Añades el item N+1 a la lista del autor</td>
+            <td>Posts con frameworks numerados</td>
+          </tr>
+          <tr>
+            <td class="rule-name">🪝 Steal phrase</td>
+            <td>Anclas tu comentario en una frase exacta del post</td>
+            <td>Posts con frases memorables</td>
+          </tr>
+          <tr>
+            <td class="rule-name">🤝 Warm supportive</td>
+            <td>Comentario corto, genuino, sin "great post"</td>
+            <td>Posts personales (milestone, evento, novedad)</td>
+          </tr>
+          <tr>
+            <td class="rule-name">❓ Better question</td>
+            <td>En vez de opinar, lanzas una pregunta incómoda y legítima</td>
+            <td>Posts donde la conversación se ha quedado superficial</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="rules-mobile">
+        <div class="rm-card"><div class="rm-name">💪 Reinforce</div><div class="rm-text"><strong>Qué hace:</strong> refuerza el punto del autor con tu experiencia. <strong>Cuándo:</strong> tesis sólidas que quieres amplificar.</div></div>
+        <div class="rm-card"><div class="rm-name">📊 Contrarian · data</div><div class="rm-text"><strong>Qué hace:</strong> cuestionas un número con counter-figure. <strong>Cuándo:</strong> métricas que conoces bien.</div></div>
+        <div class="rm-card"><div class="rm-name">🧱 Contrarian · premise</div><div class="rm-text"><strong>Qué hace:</strong> atacas la base del argumento. <strong>Cuándo:</strong> framework mal construido.</div></div>
+        <div class="rm-card"><div class="rm-name">🎯 Contrarian · survivorship</div><div class="rm-text"><strong>Qué hace:</strong> señalas que es la excepción, no la regla. <strong>Cuándo:</strong> posts inspiracionales.</div></div>
+        <div class="rm-card"><div class="rm-name">🔄 Reframe</div><div class="rm-text"><strong>Qué hace:</strong> mueves a otro ángulo. <strong>Cuándo:</strong> tema importante mal planteado.</div></div>
+        <div class="rm-card"><div class="rm-name">➕ Add missing</div><div class="rm-text"><strong>Qué hace:</strong> añades el item N+1. <strong>Cuándo:</strong> frameworks numerados.</div></div>
+        <div class="rm-card"><div class="rm-name">🪝 Steal phrase</div><div class="rm-text"><strong>Qué hace:</strong> anclas en una frase del post. <strong>Cuándo:</strong> frases memorables.</div></div>
+        <div class="rm-card"><div class="rm-name">🤝 Warm supportive</div><div class="rm-text"><strong>Qué hace:</strong> comentario corto y genuino. <strong>Cuándo:</strong> posts personales.</div></div>
+        <div class="rm-card"><div class="rm-name">❓ Better question</div><div class="rm-text"><strong>Qué hace:</strong> pregunta legítima incómoda. <strong>Cuándo:</strong> conversación superficial.</div></div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top: 24px;">
+      <span class="kicker">Reglas + cadencia del comentario</span>
+      <p style="font-size: 15px;"><strong>3-4 líneas máximo</strong>. Nunca "Great post", "Love this", "So true", "Totalmente de acuerdo". <strong>Referencia algo específico</strong> del post — un número, una frase, una claim — para demostrar que lo leíste. Cierra con pregunta o anclaje propio, no con emoji.</p>
+      <p style="font-size: 15px;"><strong>5-10 comentarios sustanciosos al día</strong> en posts del nicho con buen alcance &gt; publicar tu propio post a ciegas.</p>
+    </div>
+  </section>
+
+  <!-- 13 · SISTEMA EN 1 PÁGINA -->
+  <section id="sistema">
+    <div class="section-head">
+      <span class="section-number">13</span>
+      <h2>El sistema en <em>1 página</em></h2>
+    </div>
+    <p class="section-intro">Si te quedas con una sola cosa de toda la guía, que sea esta secuencia.</p>
+
+    <div class="sequence">
+
+      <div class="seq-item">
+        <span class="step">Antes · de escribir</span>
+        <h4>4 elecciones obligatorias</h4>
+        <ul>
+          <li>Aplica el win/lose test (sistema oculto + creencia rota)</li>
+          <li>Elige UN pilar emocional · curiosidad / miedo / deseo</li>
+          <li>Elige UN arquetipo de hook (de los 9)</li>
+          <li>Elige UNA estructura (A → E)</li>
+        </ul>
+      </div>
+
+      <div class="seq-item">
+        <span class="step">Al · escribir</span>
+        <h4>Cumplir las restricciones duras</h4>
+        <ul>
+          <li>Hook: ≤ 18 palabras, número o nombre propio, ≤ 140 chars</li>
+          <li>Cuerpo: 80-400 palabras, párrafos ≤ 3 líneas, listas tight</li>
+          <li>Cierre: UN solo CTA · pregunta / lead magnet / claim</li>
+          <li>Sin markdown, sin links externos, sin emojis spam</li>
+        </ul>
+      </div>
+
+      <div class="seq-item">
+        <span class="step">Antes · de publicar</span>
+        <h4>Pasar el filtro</h4>
+        <ul>
+          <li>Pasa el checklist de 24 checks</li>
+          <li>Aplica el test ghostwriter · ¿podría haberlo escrito otro?</li>
+        </ul>
+      </div>
+
+      <div class="seq-item">
+        <span class="step">Al · publicar</span>
+        <h4>Maximizar la ventana de oro</h4>
+        <ul>
+          <li>Martes 11:00–14:00 (hora local de tu audiencia)</li>
+          <li>Avisa a 3-5 contactos para los primeros 30 min</li>
+          <li>No publiques otro post el mismo día</li>
+        </ul>
+      </div>
+
+      <div class="seq-item">
+        <span class="step">Después · el otro 50%</span>
+        <h4>Comentar &gt; publicar</h4>
+        <ul>
+          <li>5-10 comentarios sustanciosos en otros posts del nicho</li>
+          <li>Mide qué generó <em>reuniones</em>, no qué generó likes</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- IKER -->
+  <section id="iker">
+    <div class="section-head">
+      <span class="section-number">IG</span>
+      <h2>Más tips y los <em>hidden secrets</em> de outbound</h2>
+    </div>
+    <p class="section-intro">Esta guía es un destilado. En LinkedIn publico cada semana lo que veo dentro de Neety: tácticas concretas, lo que no funciona, y los detalles invisibles que separan equipos top de equipos que se queman.</p>
+
+    <div class="author-card">
+      <div class="author-photo">
+        <img src="iker.jpeg" alt="Iker Galarza" loading="lazy">
+      </div>
+      <div class="author-text">
+        <h3>Iker Galarza</h3>
+        <span class="role">Founder · Neety · Outbound B2B con IA</span>
+        <p>El sistema con Claude que crítica mis borradores antes de publicar lo monté para Neety. Si tu equipo tiene posts a ciegas y quieres que <strong>generen reuniones en vez de likes</strong>, hablamos.</p>
+        <a href="https://www.linkedin.com/in/ikergalarza/" class="author-cta" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.96v5.66H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.26 2.37 4.26 5.45v6.29zM5.34 7.43a2.06 2.06 0 11.01-4.13 2.06 2.06 0 01-.01 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.21 24 24 23.23 24 22.28V1.72C24 .77 23.21 0 22.22 0z"/></svg>
+          Seguir a Iker en LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="cta-final">
+    <h2>LinkedIn afilado <em>no escala el pipeline solo</em>.</h2>
+    <p>Lo que escala es el sistema entero: outbound + señales B2B + IA + un mensaje atado al lead. <strong>Eso es lo que automatiza Neety</strong>. 30 min con Iker para auditar tu situación y ver si tiene encaje.</p>
+    <a href="https://agendar.neety.com" class="cta-button" target="_blank" rel="noopener">
+      Reservar 30 min con Iker
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+
+  <footer>
+    <span>Hecho con 🧡 en Neety · Iker Galarza</span>
+    <span>¿Prefieres email? Escríbeme a <a href="mailto:iker@neety.com">iker@neety.com</a></span>
+  </footer>
+
+</div>
+
+<script>
+  // Scroll progress bar
+  (function() {
+    const bar = document.querySelector('.scroll-progress');
+    if (!bar) return;
+    let ticking = false;
+    function update() {
+      const h = document.documentElement;
+      const max = h.scrollHeight - h.clientHeight;
+      const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+      bar.style.width = pct + '%';
+      ticking = false;
+    }
+    addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  })();
+
+  // Sticky topbar shadow
+  (function() {
+    const topbar = document.querySelector('.topbar');
+    if (!topbar) return;
+    let ticking = false;
+    function update() {
+      topbar.classList.toggle('scrolled', window.scrollY > 4);
+      ticking = false;
+    }
+    addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  })();
+
+  // TOC active highlight
+  (function() {
+    const links = Array.from(document.querySelectorAll('.toc a'));
+    if (!links.length) return;
+    const sections = links
+      .map(a => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+    const setActive = (id) => {
+      links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    };
+    const obs = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(e => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length) setActive(visible[0].target.id);
+    }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+    sections.forEach(s => obs.observe(s));
+  })();
+
+  // ============================================================
+  // CHAT · Post Creator embebido (HubSpot gate + streaming)
+  // ============================================================
+  (function() {
+    // -- CONFIG --
+    // Same-origin: el Cloudflare Worker sirve estáticos + /api/chat
+    // desde el mismo dominio, así que no hay CORS ni URL absoluta.
+    // En dev (`npm run dev` → wrangler dev), todo va en localhost:8787.
+    const API_ENDPOINT = '/api/chat';
+    const UNLOCK_KEY = 'llaves_chat_unlocked';
+
+    // -- DOM --
+    const lockedEl = document.getElementById('chat-locked');
+    const unlockedEl = document.getElementById('chat-unlocked');
+    const messagesEl = document.getElementById('chat-messages');
+    const innerEl = document.getElementById('chat-messages-inner');
+    const emptyEl = document.getElementById('chat-empty');
+    const formEl = document.getElementById('chat-form');
+    const inputEl = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('chat-send');
+    const resetBtn = document.getElementById('chat-reset');
+
+    if (!lockedEl || !unlockedEl) return;
+
+    // -- STATE --
+    const messages = []; // [{ role: 'user'|'assistant', content: string }]
+    let isStreaming = false;
+
+    // -- UNLOCK / GATE --
+    function unlock(scroll = false) {
+      lockedEl.style.display = 'none';
+      unlockedEl.style.display = 'flex';
+      try { localStorage.setItem(UNLOCK_KEY, 'true'); } catch {}
+      if (scroll) {
+        // Scroll para que el usuario vea el chat tras desbloquear
+        setTimeout(() => {
+          unlockedEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          inputEl.focus();
+        }, 200);
+      }
+    }
+
+    // Restaurar estado si ya estaba desbloqueado en una visita anterior
+    try {
+      if (localStorage.getItem(UNLOCK_KEY) === 'true') unlock(false);
+    } catch {}
+
+    // Listener del HubSpot embed: dispara onFormSubmitted al completar
+    window.addEventListener('message', function(event) {
+      if (event.data && event.data.type === 'hsFormCallback' && event.data.eventName === 'onFormSubmitted') {
+        unlock(true);
+      }
+    });
+
+    // -- HELPERS --
+    function autoResize() {
+      inputEl.style.height = 'auto';
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 160) + 'px';
+    }
+    function setSendDisabled(disabled) { sendBtn.disabled = disabled; }
+    function scrollChatToBottom() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function renderMarkdown(text) {
+      try {
+        if (typeof marked === 'undefined') return escapeHtml(text).replace(/\n/g, '<br>');
+        marked.setOptions({ gfm: true, breaks: true });
+        return marked.parse(text || '');
+      } catch (e) { return escapeHtml(text); }
+    }
+
+    function hideEmpty() {
+      const el = document.getElementById('chat-empty');
+      if (el && el.parentElement) el.remove();
+    }
+
+    function addUserMessage(text) {
+      const div = document.createElement('div');
+      div.className = 'chat-msg user';
+      div.textContent = text;
+      innerEl.appendChild(div);
+      scrollChatToBottom();
+    }
+    function addBotMessage() {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'chat-msg bot';
+      wrapper.innerHTML = `
+        <div class="bot-head">
+          <span class="bot-avatar"></span>
+          <span class="bot-name">Neety · post creator</span>
+        </div>
+        <div class="bot-body"><span class="cursor"></span></div>
+      `;
+      innerEl.appendChild(wrapper);
+      scrollChatToBottom();
+      return wrapper.querySelector('.bot-body');
+    }
+    function addErrorMessage(text) {
+      const div = document.createElement('div');
+      div.className = 'chat-msg error';
+      div.innerHTML = `<strong>✕ Error:</strong> ${escapeHtml(text)}`;
+      innerEl.appendChild(div);
+      scrollChatToBottom();
+    }
+    function attachCopyButton(botBodyEl, rawText) {
+      const wrapper = botBodyEl.parentElement;
+      const btn = document.createElement('button');
+      btn.className = 'copy-btn';
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2"/>
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+        </svg>
+        Copiar post
+      `;
+      btn.onclick = async () => {
+        // Copiar SOLO el bloque del post (antes del separador ---), no el análisis
+        const splitIdx = rawText.indexOf('\n---');
+        const postOnly = splitIdx > -1 ? rawText.slice(0, splitIdx).trim() : rawText;
+        try {
+          await navigator.clipboard.writeText(postOnly);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = postOnly; document.body.appendChild(ta);
+          ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        btn.classList.add('copied');
+        btn.innerHTML = `
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Copiado
+        `;
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            Copiar post
+          `;
+        }, 2000);
+      };
+      wrapper.appendChild(btn);
+    }
+
+    function updateSendButton() {
+      setSendDisabled(isStreaming || inputEl.value.trim().length === 0);
+    }
+
+    // -- STREAMING --
+    async function sendMessage(text) {
+      if (isStreaming) return;
+      isStreaming = true;
+      setSendDisabled(true);
+      hideEmpty();
+
+      messages.push({ role: 'user', content: text });
+      addUserMessage(text);
+
+      const botBody = addBotMessage();
+      let buffer = '';
+
+      try {
+        const res = await fetch(API_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages }),
+        });
+
+        if (!res.ok) {
+          const errText = await res.text().catch(() => 'sin detalle');
+          throw new Error(`HTTP ${res.status} · ${errText.slice(0, 200)}`);
+        }
+        if (!res.body) {
+          throw new Error('Respuesta sin stream. Comprueba que el backend está corriendo.');
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let sseBuffer = '';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          sseBuffer += decoder.decode(value, { stream: true });
+          const events = sseBuffer.split('\n\n');
+          sseBuffer = events.pop() || '';
+          for (const ev of events) {
+            const line = ev.trim();
+            if (!line.startsWith('data:')) continue;
+            const payload = line.slice(5).trim();
+            if (payload === '[DONE]') continue;
+            try {
+              const obj = JSON.parse(payload);
+              if (obj.text) {
+                buffer += obj.text;
+                botBody.innerHTML = renderMarkdown(buffer) + '<span class="cursor"></span>';
+                scrollChatToBottom();
+              } else if (obj.error) {
+                throw new Error(obj.error);
+              }
+            } catch (e) { /* parse errors on partial chunks: ignore */ }
+          }
+        }
+
+        botBody.innerHTML = renderMarkdown(buffer);
+        messages.push({ role: 'assistant', content: buffer });
+        attachCopyButton(botBody, buffer);
+      } catch (err) {
+        botBody.parentElement.remove();
+        addErrorMessage(err.message || 'Error desconocido. Mira la consola.');
+        messages.pop();
+      } finally {
+        isStreaming = false;
+        updateSendButton();
+        inputEl.focus();
+      }
+    }
+
+    // -- LISTENERS --
+    inputEl.addEventListener('input', () => { autoResize(); updateSendButton(); });
+    inputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        formEl.requestSubmit();
+      }
+    });
+    formEl.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text || isStreaming) return;
+      inputEl.value = '';
+      autoResize();
+      sendMessage(text);
+    });
+
+    // Suggestion chips
+    document.querySelectorAll('.chat-sug').forEach(btn => {
+      btn.addEventListener('click', () => {
+        inputEl.value = btn.dataset.text;
+        autoResize();
+        inputEl.focus();
+        updateSendButton();
+      });
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (isStreaming) return;
+      if (messages.length === 0) return;
+      if (!confirm('¿Empezar de cero? Se borrará la conversación.')) return;
+      messages.length = 0;
+      innerEl.innerHTML = `
+        <div class="chat-empty" id="chat-empty">
+          <span class="chat-empty-eye">Post Creator · Neety</span>
+          <h4>Pásame tu idea. Te monto el post.</h4>
+          <p>Cuanto más específico, mejor el output.</p>
+        </div>
+      `;
+      inputEl.value = '';
+      autoResize();
+      updateSendButton();
+      inputEl.focus();
+    });
+
+    updateSendButton();
+  })();
+</script>
+
+</body>
+</html>

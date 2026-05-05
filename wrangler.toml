@@ -1,0 +1,28 @@
+# ──────────────────────────────────────────────────────────────────────
+# Cloudflare Worker · LinkedIn Post Landing
+# ──────────────────────────────────────────────────────────────────────
+# Worker que sirve:
+#   - La landing estática desde public/ (index.html, og-llaves.png, iker.jpeg)
+#   - El endpoint POST /api/chat con streaming SSE de Claude
+#
+# Variables que tienes que definir en Cloudflare:
+#   - ANTHROPIC_API_KEY       (secret · npx wrangler secret put ANTHROPIC_API_KEY)
+#   - ANTHROPIC_MODEL         (opcional · default claude-sonnet-4-5)
+#   - MAX_TOKENS              (opcional · default 2048)
+# ──────────────────────────────────────────────────────────────────────
+
+name = "linkedin-post-landing"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static assets servidos por el Worker
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Variables públicas (no secrets — esas se definen vía dashboard o `wrangler secret put`)
+[vars]
+ANTHROPIC_MODEL = "claude-sonnet-4-5"
+MAX_TOKENS = "2048"
